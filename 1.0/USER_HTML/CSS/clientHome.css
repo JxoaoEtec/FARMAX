@@ -1,0 +1,857 @@
+/* =========================================================
+   FARMAX CENTER — TELA INICIAL DO CLIENTE
+   Arquivo: CSS/clientHome.css
+   Organização:
+   1. Variáveis | 2. Base | 3. Topbar | 4. Pesquisa
+   5. Navegação | 6. Conteúdo | 7. Banner | 8. Botão
+   9. Categorias | 10. Animações | 11. Produtos | 12. Responsividade
+   13. Acessibilidade
+   ========================================================= */
+
+/* =========================================================
+   1. VARIÁVEIS DE CORES E MEDIDAS
+   Altere estes valores para personalizar a identidade visual.
+   ========================================================= */
+:root {
+    --color-primary: #02b4a5;
+    --color-primary-dark: #008f84;
+    --color-primary-light: #c3f4ed;
+    --color-text: #2e807c;
+    --color-text-secondary: #659f9e;
+    --color-white: #ffffff;
+    --color-background: #f4fbfa;
+    --color-header: #00ad9f;
+    --color-card: rgba(255, 255, 255, 0.94);
+    --color-border: rgba(255, 255, 255, 0.22);
+    --shadow-header: 0 3px 12px rgba(0, 91, 84, 0.10);
+    --shadow-banner: 0 14px 35px rgba(0, 117, 107, 0.10);
+    --shadow-card: 0 10px 25px rgba(15, 95, 91, 0.09);
+    --shadow-card-hover: 0 16px 30px rgba(15, 95, 91, 0.16);
+    --radius-banner: 28px;
+    --radius-card: 26px;
+    --radius-search: 50px;
+    --radius-button: 50px;
+    --page-padding: 52px;
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.32s ease;
+}
+
+/* =========================================================
+   2. CONFIGURAÇÕES GERAIS
+   Remove margens padrão e padroniza os tamanhos.
+   ========================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--color-text);
+    background:
+        radial-gradient(ellipse at 5% 5%, rgba(193, 248, 240, 0.48), transparent 35%),
+        linear-gradient(135deg, #f1fbf9 0%, #fbfdfd 50%, #eefaf8 100%);
+}
+
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+img { display: block; max-width: 100%; }
+
+/* =========================================================
+   3. BARRA SUPERIOR DE NAVEGAÇÃO
+   Organiza a logo, a pesquisa e os atalhos do cliente.
+   ========================================================= */
+.header {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    min-height: 110px;
+    padding: 20px 2.5%;
+    display: grid;
+    grid-template-columns: minmax(220px, 0.9fr) minmax(280px, 2fr) minmax(320px, 1fr);
+    align-items: center;
+    gap: 28px;
+    background: linear-gradient(110deg, #00a99b 0%, #00b5a5 50%, #00a99b 100%);
+    box-shadow: var(--shadow-header);
+    animation: topbar-slide-down 0.45s ease-out both;
+}
+
+.logo {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    opacity: 0;
+    animation: topbar-item-appear 0.4s ease-out 0.10s forwards;
+}
+
+.logo img {
+    width: 260px;
+    max-width: 100%;
+    max-height: 100px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* =========================================================
+   4. CAMPO DE PESQUISA
+   Interações com a searchBar
+   ========================================================= */
+.search-bar {
+    width: 100%;
+    min-width: 0;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    background: rgba(239, 255, 253, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: var(--radius-search);
+    transition: background-color var(--transition-fast), box-shadow var(--transition-fast),
+                border-color var(--transition-fast), transform var(--transition-fast);
+    opacity: 0;
+    animation: topbar-item-appear 0.4s ease-out 0.18s forwards;
+}
+
+.search-bar input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0 32px;
+    color: var(--color-text);
+    font-size: 1.45rem;
+    font-weight: 600;
+    background: transparent;
+    border: none;
+    outline: none;
+    border-radius: inherit;
+}
+
+.search-bar input::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 1;
+}
+
+/* Hover: realce quando o cursor está sobre a pesquisa */
+.search-bar:hover {
+    background: var(--color-white);
+    border-color: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 5px 18px rgba(0, 91, 84, 0.12);
+}
+
+/* Focus: realce enquanto o usuário seleciona/digita */
+.search-bar:focus-within {
+    background: var(--color-white);
+    border-color: #72d9cf;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.48),
+                0 0 0 5px rgba(0, 173, 159, 0.22);
+}
+
+.search-bar:has(input:focus-visible) {
+    outline: 2px solid var(--color-primary-dark);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   5. NAVEGAÇÃO E ÍCONES
+   Imagens utilizadas:
+   IMG/icons/account.png
+   IMG/icons/cart.png
+   IMG/icons/favorites.png
+   ========================================================= */
+
+.navigation {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+}
+
+.navigation-item {
+    min-width: 0;
+    min-height: 70px;
+    padding: 4px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: var(--color-white);
+    text-align: center;
+    text-decoration: none;
+    border-left: 1px solid var(--color-border);
+    border-radius: 12px;
+    transition: background-color var(--transition-fast), opacity var(--transition-fast),
+                transform var(--transition-fast);
+    opacity: 0;
+    animation: topbar-item-appear 0.4s ease-out forwards;
+}
+
+.navigation-item:nth-child(1) { animation-delay: 0.25s; }
+.navigation-item:nth-child(2) { animation-delay: 0.32s; }
+.navigation-item:nth-child(3) { animation-delay: 0.39s; }
+
+.navigation-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+
+    transition: transform 0.25s ease;
+}
+
+.navigation-item span {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.navigation-item:hover {
+    background: rgba(255, 255, 255, 0.10);
+    transform: translateY(-2px);
+}
+
+/* Movimento suave do ícone */
+.navigation-item:hover img {
+    transform: translateY(-4px);
+}
+
+.navigation-item:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   6. CONTEÚDO PRINCIPAL
+   Define as margens e a distância entre as seções.
+   ========================================================= */
+.main {
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 32px var(--page-padding) 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+.logo {
+    min-width: 0;
+    /* width: 100px; */
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* =========================================================
+   7. BANNER PROMOCIONAL
+   Imagem utilizada: IMG/clientHome/handByhand.png
+
+   O banner usa duas colunas:
+   - Texto à esquerda.
+   - Imagem à direita.
+   Assim, a imagem não cobre o texto e mantém sua proporção.
+   ========================================================= */
+.banner {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 350px;
+
+    /* Remove o espaço interno das bordas */
+    padding: 34px 0 0 4%;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.85fr);
+    align-items: stretch;
+    gap: 20px;
+
+    overflow: hidden;
+    background: linear-gradient(110deg, #c7f7ef 0%, #baf3eb 55%, #aaf0e6 100%);
+    border-radius: var(--radius-banner);
+    box-shadow: var(--shadow-banner);
+}
+
+.banner::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0.25), transparent 55%,
+                                rgba(0, 190, 170, 0.10));
+    transform: translateY(100%);
+    animation: banner-background-rise 0.65s ease-out forwards;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    animation: content-appear 0.55s ease-out 0.12s both;
+}
+
+.banner-title {
+    max-width: 100%;
+    margin-bottom: 8px;
+    color: #073f40;
+    font-size: clamp(2.3rem, 4.4vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+    overflow-wrap: break-word;
+}
+
+.banner-subtitle {
+    max-width: 100%;
+    margin-bottom: 32px;
+    color: #073f40;
+    font-size: clamp(2rem, 4.1vw, 4.3rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+    overflow-wrap: break-word;
+}
+
+.banner-image {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    min-height: 280px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+
+    /* Animação de entrada */
+    animation: image-appear 0.65s ease-out 0.2s both;
+}
+
+.banner-image img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* =========================================================
+   8. BOTÃO DE OFERTAS
+   Destaca a ação principal do banner.
+   ========================================================= */
+.offers-button {
+    min-width: 330px;
+    min-height: 84px;
+    padding: 18px 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    color: var(--color-white);
+    font-size: 1.9rem;
+    font-weight: 800;
+    text-align: center;
+    background: linear-gradient(110deg, #00ad9f 0%, #00b5a5 100%);
+    border: none;
+    border-radius: var(--radius-button);
+    box-shadow: 0 8px 20px rgba(0, 153, 140, 0.12);
+    cursor: pointer;
+    transition: background var(--transition-fast), box-shadow var(--transition-fast),
+                transform var(--transition-fast);
+}
+
+.offers-button::after {
+    content: "⟶";
+    display: inline-block;
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.offers-button:hover {
+    background: linear-gradient(110deg, #009d91 0%, #009f93 100%);
+    box-shadow: 0 12px 24px rgba(0, 130, 120, 0.20);
+    transform: translateY(-2px);
+}
+
+.offers-button:focus-visible {
+    outline: 3px solid var(--color-primary-dark);
+    outline-offset: 4px;
+}
+
+.offers-button:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* =========================================================
+   9. CATEGORIAS POPULARES
+   Organiza o título e os cinco cards em uma única linha.
+   ========================================================= */
+.categories {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.categories-title {
+    color: var(--color-text);
+    font-size: clamp(2rem, 3.2vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    animation: content-appear 0.5s ease-out 0.25s both;
+}
+
+.categories-list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.category-card {
+    min-width: 0;
+    min-height: 210px;
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    text-decoration: none;
+    background: var(--color-card);
+    border: 1px solid rgba(255, 255, 255, 0.90);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+
+    /* A entrada anima só a opacidade; o hover controla o transform.
+       Assim, as duas animações não disputam a mesma propriedade. */
+    opacity: 0;
+    animation: card-appear 0.5s ease-out forwards;
+    transition: box-shadow var(--transition-normal), background-color var(--transition-normal),
+                transform var(--transition-normal), border-color var(--transition-normal);
+}
+
+.category-card:nth-child(1) { animation-delay: 0.28s; }
+.category-card:nth-child(2) { animation-delay: 0.34s; }
+.category-card:nth-child(3) { animation-delay: 0.40s; }
+.category-card:nth-child(4) { animation-delay: 0.46s; }
+.category-card:nth-child(5) { animation-delay: 0.52s; }
+
+/* Imagens:
+   IMG/clientHome/medicines.png
+   IMG/clientHome/personalCare.png
+   IMG/clientHome/beauty.png
+   IMG/clientHome/baby.png
+   IMG/clientHome/dermocosmetics.png */
+.category-card img {
+    width: 180px;
+    height:180px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.category-card h3 {
+    color: var(--color-text);
+    font-size: clamp(1rem, 1.6vw, 1.65rem);
+    font-weight: 800;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+}
+
+/* Levanta suavemente o cartão ao passar o mouse */
+.category-card:hover {
+    background: #ffffff;
+    border-color: rgba(0, 173, 159, 0.18);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-6px);
+}
+
+/* Foco por teclado: para funcionar, o cartão deve ser link/botão
+   ou conter um link/botão focável. */
+.category-card:focus-visible {
+    outline: 3px solid var(--color-primary-dark);
+    outline-offset: 4px;
+    background: #ffffff;
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-4px);
+}
+
+/* =========================================================
+   10. ANIMAÇÕES DE ENTRADA
+   ========================================================= */
+@keyframes banner-background-rise {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+@keyframes content-appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes image-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Não usa transform: evita conflito com a elevação dos cartões */
+@keyframes card-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes topbar-slide-down {
+    from { opacity: 0; transform: translateY(-18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes topbar-item-appear {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+@keyframes products-section-appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes products-title-appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Não usa transform: evita conflito com o hover dos cartões */
+@keyframes product-card-appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Entrada da seção de produtos */
+.products-section {
+    animation: products-section-appear 0.7s ease-out both;
+}
+
+/* Entrada do título */
+#products-title {
+    animation: products-title-appear 0.6s ease-out both;
+}
+
+/* Entrada dos cartões */
+.product-card {
+    animation: product-card-appear 0.8s ease-out both;
+}
+
+/* =========================================================
+   11. SEÇÃO DE PRODUTOS
+   Organiza e exibe os produtos cadastrados no banco de dados.
+   ========================================================= */
+
+/* Seção de produtos */
+.products-section {
+    max-width: 1458px;
+    margin: 45px auto;
+    padding: 0 20px;
+    scroll-margin-top: 120px;
+}
+
+#products-title {
+    color: #104f4b;
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+/* Grid dos produtos */
+.products-list {
+    display: grid;
+
+    /* Cria cards lado a lado automaticamente */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+
+    gap: 18px;
+}
+
+/* Card individual */
+.product-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 15px;
+
+    display: flex;
+    flex-direction: column;
+
+    text-align: left;
+
+    box-shadow: 0 4px 15px rgba(0, 70, 65, 0.08);
+
+    transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Imagem do produto */
+.product-card img {
+    width: 100%;
+    height: 190px;
+
+    object-fit: contain;
+
+    margin-bottom: 12px;
+}
+
+/* Nome do produto */
+.product-card h3 {
+    color: #104f4b;
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+/* Descrição */
+.product-card p {
+    color: #555;
+    font-size: 14px;
+}
+
+/* Preço */
+.product-card .product-price {
+    color: #00ae9e;
+    font-size: 22px;
+    font-weight: bold;
+
+    margin-top: auto;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .products-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-card {
+        padding: 10px;
+    }
+
+    .product-card img {
+        height: 150px;
+    }
+}
+
+/* =========================================================
+   12. RESPONSIVIDADE
+   Adapta a página para notebooks, tablets e celulares.
+   ========================================================= */
+
+/* Notebooks */
+@media (max-width: 1250px) {
+    :root { --page-padding: 32px; }
+
+    .header {
+        grid-template-columns: minmax(160px, 0.8fr) minmax(240px, 1.7fr) minmax(270px, 1fr);
+        gap: 18px;
+    }
+
+    .logo img { width: 220px; }
+    .search-bar { height: 62px; }
+    .search-bar input { padding: 0 24px; font-size: 1.15rem; }
+    .navigation-item { padding: 4px 8px; }
+    .navigation-item img { width: 34px; height: 34px; }
+    .navigation-item span { font-size: 0.9rem; }
+
+    .banner {
+        min-height: 320px;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr);
+    }
+
+    .offers-button { min-width: 270px; min-height: 68px; font-size: 1.55rem; }
+    .categories-list { gap: 18px; }
+    .category-card { min-height: 180px; }
+    .category-card img { width: 115px; height: 115px; }
+}
+
+/* Tablets */
+@media (max-width: 950px) {
+    :root { --page-padding: 24px; }
+
+    .header {
+        min-height: auto;
+        padding: 20px 24px;
+        grid-template-columns: minmax(150px, 1fr) minmax(220px, 1.5fr);
+        gap: 20px;
+    }
+
+    .logo img { width: 200px; }
+
+    .navigation {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: stretch;
+    }
+
+    .navigation-item { min-height: 60px; flex-direction: row; gap: 10px; }
+    .navigation-item:first-child { border-left: none; }
+    .navigation-item img { width: 30px; height: 30px; }
+    .search-bar { height: 58px; }
+
+    .banner {
+        min-height: 300px;
+        padding: 28px;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    }
+
+    .banner-title { font-size: clamp(2rem, 4.4vw, 3.2rem); }
+    .banner-subtitle { margin-bottom: 24px; font-size: clamp(1.8rem, 4vw, 3rem); }
+    .banner-image { min-height: 240px; }
+
+    .offers-button {
+        min-width: 220px;
+        min-height: 60px;
+        padding: 14px 24px;
+        font-size: 1.3rem;
+    }
+
+    .offers-button::after { font-size: 2rem; }
+    .categories-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .category-card { min-height: 190px; }
+    .category-card h3 { font-size: 1.2rem; }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    :root { --page-padding: 16px; }
+
+    .header {
+        padding: 16px;
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .logo { justify-content: center; }
+    .logo img { width: 190px; max-height: 75px; object-position: center; }
+    .search-bar { height: 52px; }
+    .search-bar input { padding: 0 20px; font-size: 1rem; }
+    .navigation { grid-column: auto; grid-row: auto; }
+
+    .navigation-item {
+        min-height: 55px;
+        padding: 6px 4px;
+        flex-direction: column;
+        gap: 5px;
+        border-left: 1px solid var(--color-border);
+    }
+
+    .navigation-item:first-child { border-left: none; }
+    .navigation-item img { width: 27px; height: 27px; }
+    .navigation-item span { font-size: 0.75rem; }
+
+    .main { padding-top: 20px; padding-bottom: 32px; gap: 24px; }
+
+    .banner {
+        min-height: auto;
+        padding: 26px 22px 0;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        border-radius: 20px;
+    }
+
+    .banner-content { align-items: flex-start; }
+    .banner-title { font-size: clamp(2rem, 8vw, 2.7rem); }
+    .banner-subtitle { margin-bottom: 20px; font-size: clamp(1.7rem, 7vw, 2.3rem); }
+
+    .offers-button {
+        min-width: 0;
+        min-height: 54px;
+        padding: 12px 22px;
+        gap: 12px;
+        font-size: 1.1rem;
+    }
+
+    .offers-button::after { font-size: 1.6rem; }
+    .banner-image { min-height: 180px; max-height: 240px; }
+    .banner-image img { max-height: 240px; }
+    .categories { gap: 18px; }
+    .categories-title { font-size: 2rem; }
+    .categories-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    .category-card {
+        min-height: 155px;
+        padding: 14px 8px;
+        gap: 8px;
+        border-radius: 18px;
+    }
+
+    .category-card img { width: 100px; height: 100px; }
+    .category-card h3 { font-size: 1rem; }
+}
+
+/* Celulares muito estreitos */
+@media (max-width: 360px) {
+    .navigation-item span { font-size: 0.68rem; }
+    .categories-list { grid-template-columns: 1fr; }
+    .category-card { min-height: 145px; }
+    .category-card img { width: 95px; height: 95px; }
+}
+
+/* =========================================================
+   13. ACESSIBILIDADE
+   Respeita a preferência do usuário por menos movimento.
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .header,
+    .logo,
+    .search-bar,
+    .navigation-item,
+    .banner-content,
+    .banner-image,
+    .categories-title,
+    .category-card {
+        opacity: 1;
+        transform: none;
+    }
+}

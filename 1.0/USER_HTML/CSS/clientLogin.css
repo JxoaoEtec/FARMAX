@@ -1,0 +1,867 @@
+
+/* =========================================================
+   FARMAX CENTER — ANIMAÇÃO DE ENTRADA EM SEQUÊNCIA
+   1. Título e retorno aparecem primeiro.
+   2. Card aparece logo depois.
+   3. Campos, botão Enter e cadastro entram da direita.
+   ========================================================= */
+
+
+/* 01. CONFIGURAÇÕES */
+:root {
+    --entrance-easing: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* 02. TÍTULO — APARECE PRIMEIRO */
+.login-title {
+    animation: title-entrance 650ms var(--entrance-easing) both;
+    animation-delay: 0ms;
+}
+
+@keyframes title-entrance {
+    from {
+        opacity: 0;
+        translate: 0 -8px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+
+/* 03. BOTÃO RETURN — ENTRA DELICADAMENTE */
+.back-button {
+    animation: return-entrance 550ms var(--entrance-easing) both;
+    animation-delay: 100ms;
+}
+
+@keyframes return-entrance {
+    from {
+        opacity: 0;
+        translate: 8px 0;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+
+/* 04. CARD — SURGE DEPOIS DO CABEÇALHO */
+.login-card {
+    animation: card-entrance 750ms var(--entrance-easing) both;
+    animation-delay: 180ms;
+}
+
+@keyframes card-entrance {
+    from {
+        opacity: 0;
+        translate: 0 12px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+
+/* 05. ELEMENTOS INTERNOS — ENTRAM PELA DIREITA */
+.form-group,
+.login-button,
+.register-link {
+    animation: content-entrance 650ms var(--entrance-easing) both;
+}
+
+/* Primeiro campo: E-mail */
+.form-group:first-child {
+    animation-delay: 450ms;
+}
+
+/* Segundo campo: Password */
+.form-group:last-child {
+    animation-delay: 560ms;
+}
+
+/* Botão Enter */
+.login-button {
+    animation-delay: 680ms;
+}
+
+/* Texto e link de cadastro */
+.register-link {
+    animation-delay: 800ms;
+}
+
+@keyframes content-entrance {
+    from {
+        opacity: 0;
+        translate: 18px 0;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+
+/* 06. ACESSIBILIDADE — RESPEITA PREFERÊNCIA POR
+   MOVIMENTO REDUZIDO */
+@media (prefers-reduced-motion: reduce) {
+    .login-title,
+    .back-button,
+    .login-card,
+    .form-group,
+    .login-button,
+    .register-link {
+        animation: none !important;
+    }
+}
+
+/* =========================================================
+   FARMAX CENTER — CLIENT LOGIN
+   Layout baseado na imagem de referência.
+   ========================================================= */
+
+/* 01. VARIÁVEIS DE CORES */
+:root {
+    --aqua: #18c6b9;
+    --aqua-hover: #0db2a7;
+    --aqua-light: #b9eee8;
+
+    --text: #10534f;
+    --text-muted: #6eaaa5;
+
+    --input-border: #dce7ec;
+    --input-focus: #eff8f6;
+
+    --white: #ffffff;
+}
+
+
+/* 02. RESET GERAL */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    padding: 35px 32px 50px;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+
+    overflow-x: hidden;
+
+    /* Fundo claro com formas aqua nos cantos */
+    background:
+        radial-gradient(
+            ellipse 360px 300px at -90px -80px,
+            rgba(151, 232, 224, 0.62) 0%,
+            rgba(151, 232, 224, 0.35) 65%,
+            transparent 66%
+        ),
+        radial-gradient(
+            ellipse 400px 330px at calc(100% + 100px)
+                calc(100% + 100px),
+            rgba(151, 232, 224, 0.55) 0%,
+            rgba(151, 232, 224, 0.30) 65%,
+            transparent 66%
+        ),
+        linear-gradient(
+            120deg,
+            #effdfa 0%,
+            #fafffe 50%,
+            #eafaf7 100%
+        );
+}
+
+
+/* 03. CABEÇALHO */
+.login-header {
+    width: 100%;
+    margin-bottom: 34px;
+}
+
+.login-header-content {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 38px;
+
+    width: 100%;
+    min-height: 125px;
+    padding: 0 65px;
+}
+
+
+/* 04. LOGO FARMAX */
+.farmax-logo {
+    display: block;
+
+    width: 340px;
+    max-width: 38%;
+    height: 125px;
+
+    object-fit: contain;
+}
+
+
+/* 05. TÍTULO CLIENT LOGIN */
+.login-title {
+    padding-left: 40px;
+    border-left: 2px solid #c7eeea;
+
+    color: var(--text);
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+}
+
+
+/* 06. BOTÃO DE RETORNO */
+.back-button {
+    position: absolute;
+    top: 5px;
+    right: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+
+    border: none;
+    border-radius: 50%;
+    background: rgba(174, 239, 232, 0.65);
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Hover do botão de retorno */
+.back-button:hover {
+    background-color: #a7eae3;
+    transform: translateX(-3px);
+}
+
+/* Clique do botão de retorno */
+.back-button:active {
+    transform: scale(0.94);
+}
+
+/* Imagem da seta */
+.back-button img {
+    display: block;
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+}
+
+
+/* 07. CONTEÚDO PRINCIPAL */
+.login-main {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    width: 100%;
+}
+
+
+/* 08. CARD BRANCO DO LOGIN */
+.login-card {
+    width: min(900px, 100%);
+    min-height: 600px; /* Aumenta a altura mínima do card */
+    padding: 48px 58px 38px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(255, 255, 255, 0.88);
+    border: 3px solid var(--aqua-light);
+    border-radius: 25px;
+
+    box-shadow: 0 18px 40px rgba(24, 145, 135, 0.09);
+
+    transition:
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* Sombra discreta ao passar pelo card */
+.login-card:hover {
+    box-shadow: 0 21px 45px rgba(24, 145, 135, 0.13);
+}
+
+
+/* 09. FORMULÁRIO */
+.login-form {
+    width: 100%;
+}
+
+
+/* 10. AGRUPAMENTO DOS CAMPOS */
+.login-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+}
+
+/* Grupo de cada campo */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+/* 11. RÓTULOS */
+.form-group label {
+    color: var(--text);
+    font-size: 1.15rem;
+    font-weight: 650;
+}
+
+
+/* 12. INPUTS */
+.form-group input {
+    display: block;
+
+    width: 100%;
+    min-height: 66px;
+    padding: 0 25px;
+
+    border: 1.5px solid var(--input-border);
+    border-radius: 22px;
+
+    background-color: var(--white);
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 1.05rem;
+
+    outline: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Texto de exemplo dentro do input */
+.form-group input::placeholder {
+    color: #8ca3b5;
+    opacity: 1;
+}
+
+/* Campo selecionado: fundo cinza-claro com tom de menta */
+.form-group input:focus {
+    background-color: var(--input-focus);
+    border-color: #8bded5;
+
+    box-shadow: 0 0 0 4px rgba(22, 198, 185, 0.10);
+}
+
+/* Hover dos campos */
+.form-group input:hover {
+    border-color: #b7dedb;
+}
+
+/* Mantém o destaque de foco quando o mouse também está sobre o campo */
+.form-group input:focus:hover {
+    border-color: #8bded5;
+}
+
+
+/* 13. ÁREA DAS AÇÕES */
+.login-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 38px;
+    margin-top: 34px;
+}
+
+
+/* 14. BOTÃO ENTER */
+.login-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 72px;
+    padding: 16px 25px;
+
+    border: 2px solid var(--aqua);
+    border-radius: 50px;
+
+    background: linear-gradient(
+        110deg,
+        #20cbbd 0%,
+        #13bfb4 100%
+    );
+
+    color: var(--white);
+    font-family: inherit;
+    font-size: 1.15rem;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    box-shadow: 0 10px 22px rgba(17, 188, 175, 0.20);
+
+    transition:
+        background 0.22s ease,
+        box-shadow 0.22s ease,
+        transform 0.15s ease;
+}
+
+/* Hover do botão Enter */
+.login-button:hover {
+    background: linear-gradient(
+        110deg,
+        #13bbae 0%,
+        #0da99f 100%
+    );
+
+    box-shadow: 0 13px 27px rgba(17, 188, 175, 0.30);
+    transform: translateY(-2px);
+}
+
+/* Efeito ao clicar */
+.login-button:active {
+    transform: scale(0.985);
+    box-shadow: 0 5px 12px rgba(17, 188, 175, 0.18);
+}
+
+/* Destaque de acessibilidade ao navegar com teclado */
+.login-button:focus-visible,
+.back-button:focus-visible {
+    outline: 3px solid #087f77;
+    outline-offset: 4px;
+}
+
+
+/* 15. LINK DE REGISTRO */
+.register-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+    width: 100%;
+
+    text-align: center;
+}
+
+/* Texto Don't have an account? */
+.register-link span {
+    position: relative;
+
+    width: 100%;
+    color: var(--text-muted);
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* Linhas laterais do texto */
+.register-link span::before,
+.register-link span::after {
+    content: "";
+
+    position: absolute;
+    top: 50%;
+
+    width: 28%;
+    height: 1.5px;
+
+    background-color: #dce9e9;
+}
+
+.register-link span::before {
+    left: 0;
+}
+
+.register-link span::after {
+    right: 0;
+}
+
+/* Link Create an account */
+.register-link a {
+    color: var(--aqua);
+    font-size: 16px;
+    font-weight: 750;
+
+    text-decoration: none;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Hover do link */
+.register-link a:hover {
+    color: var(--aqua-hover);
+    text-decoration: underline;
+    transform: translateY(-1px);
+}
+
+
+
+/* =========================================
+   16. POPUP DE NOTIFICAÇÃO
+   Exibe mensagens no canto superior esquerdo.
+   ========================================= */
+
+   .toast {
+    display: block;
+
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    right: auto;
+    z-index: 99999;
+
+    width: max-content;
+    max-width: min(400px, calc(100vw - 50px));
+    padding: 16px 22px;
+
+    border: 1px solid var(--aqua-light);
+    border-radius: 12px;
+
+    background: var(--white);
+    color: var(--text);
+
+    box-shadow: 0 8px 25px rgba(16, 83, 79, 0.14);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-12px);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+}
+
+/* Torna a notificação visível */
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+/* Mensagem de erro */
+.toast.error {
+    border-color: #e7b8b8;
+    color: #c0392b;
+    background: #fffafa;
+}
+
+/* Mensagem de sucesso */
+.toast.success {
+    border-color: var(--aqua-light);
+    color: #008f80;
+    background: #f5fffd;
+}
+
+
+/* 17. TELAS MÉDIAS */
+@media (max-width: 800px) {
+    body {
+        padding: 30px 24px 40px;
+    }
+
+    .login-header-content {
+        gap: 22px;
+        padding: 0 48px 0 0;
+    }
+
+    .farmax-logo {
+        width: 230px;
+        height: 95px;
+    }
+
+    .login-title {
+        padding-left: 22px;
+        font-size: clamp(1.6rem, 4vw, 2.5rem);
+        letter-spacing: -0.8px;
+    }
+
+    .login-card {
+        padding: 38px 35px 32px;
+    }
+}
+
+
+/* 18. CELULAR */
+@media (max-width: 520px) {
+    body {
+        padding: 20px 14px 30px;
+    }
+
+    .login-header {
+        margin-bottom: 24px;
+    }
+
+    .login-header-content {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 12px;
+        padding-right: 42px;
+    }
+
+    .farmax-logo {
+        width: 150px;
+        max-width: 45%;
+        height: 65px;
+    }
+
+    .login-title {
+        padding-left: 14px;
+        font-size: clamp(1.35rem, 5vw, 2rem);
+        letter-spacing: -0.5px;
+    }
+
+    .back-button {
+        width: 40px;
+        height: 40px;
+        top: 0;
+    }
+
+    .back-button img {
+        width: 21px;
+        height: 21px;
+    }
+
+    .login-card {
+        padding: 28px 20px 25px;
+        border-width: 2px;
+        border-radius: 20px;
+    }
+
+    .login-fields {
+        gap: 23px;
+    }
+
+    .form-group label {
+        font-size: 1rem;
+    }
+
+    .form-group input {
+        min-height: 58px;
+        padding: 0 17px;
+        border-radius: 17px;
+        font-size: 1rem;
+    }
+
+    .login-actions {
+        gap: 22px;
+        margin-top: 28px;
+    }
+
+    .login-button {
+        min-height: 62px;
+        font-size: 1.05rem;
+    }
+
+    .register-link {
+        gap: 10px;
+    }
+
+    .register-link span {
+        font-size: 0.9rem;
+    }
+
+    .register-link span::before,
+    .register-link span::after {
+        width: 17%;
+    }
+
+    .register-link a {
+        font-size: 1.05rem;
+    }
+}
+
+
+/* 19. ACESSIBILIDADE */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
+
+/* =========================================
+   ÍCONES DOS CAMPOS DE LOGIN
+   ========================================= */
+
+/* Ícones ao lado dos textos E-mail e Password */
+.field-icon {
+    display: block;
+    flex-shrink: 0;
+
+    width: 25px;
+    height: 25px;
+
+    margin-right: 10px;
+
+    object-fit: contain;
+}
+
+/* Alinha os ícones com os textos dos labels */
+.form-group label {
+    display: flex;
+    align-items: center;
+    gap: 0;
+
+    margin-bottom: 6px;
+}
+
+/* Aproxima o label do campo de preenchimento */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* =========================================
+   CAMPO DE SENHA E BOTÃO DO OLHO
+   ========================================= */
+
+/* Mantém o input e o botão dentro do mesmo espaço */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Reserva espaço à direita para o botão do olho */
+.password-wrapper input {
+    display: block;
+    width: 100%;
+    padding-right: 60px;
+}
+
+/* Posiciona o olho dentro do campo de senha */
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+
+    cursor: pointer;
+}
+
+/* Imagem do olho */
+.toggle-password img {
+    display: block;
+
+    width: 25px;
+    height: 25px;
+
+    object-fit: contain;
+}
+
+/* Efeito ao passar o mouse no olho */
+.toggle-password:hover img {
+    opacity: 0.65;
+}
+
+/* Destaque de acessibilidade pelo teclado */
+.toggle-password:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   ÍCONE DO BOTÃO ENTER
+   ========================================= */
+
+#enter-icon {
+    display: block;
+    flex-shrink: 0;
+
+    width: 35px;
+    height: 35px;
+
+    margin-right: 10px;
+
+    object-fit: contain;
+}
+
+/* =========================================
+   AJUSTE ESPECÍFICO DO ÍCONE DE E-MAIL
+   ========================================= */
+
+#email-icon {
+    display: inline-block;
+    flex-shrink: 0;
+
+    width: 35px;
+    height: 35px;
+
+    margin-right: 15px;
+
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+/* =========================================
+   ÍCONE DO PASSWORD
+   ========================================= */
+
+   #password-icon {
+    display: inline-block;
+    flex-shrink: 0;
+
+    width: 35px;
+    height: 35px;
+
+    margin-right: 15px;
+
+    object-fit: contain;
+    vertical-align: middle;
+}

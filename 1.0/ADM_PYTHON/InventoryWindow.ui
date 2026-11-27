@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1876</width>
+    <height>882</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true"/>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="0" column="0">
+    <widget class="QWidget" name="widget" native="true">
+     <property name="styleSheet">
+      <string notr="true">/* =====================================================================
+   🌿 FARMAX - INVENTORY WINDOW PROFESSIONAL THEME
+   ===================================================================== */
+
+/* Fundo geral da janela */
+QWidget {
+    background-color: #E8F8F5;
+    font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+}
+
+/* Cartão Branco Central */
+QFrame#frame {
+    background-color: #FFFFFF;
+    border-radius: 24px;
+    border: 1px solid rgba(20, 184, 166, 0.15);
+}
+
+/* Título da Página */
+QLabel#label_title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0B221E;
+    background: transparent;
+    border: none;
+}
+
+/* Logo */
+QLabel#label {
+    background: transparent;
+    border: none;
+}
+
+/* Barra de Pesquisa (QLineEdit) */
+QLineEdit {
+    background-color: #F8F9FA;
+    border: 2px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #1A202C;
+}
+
+QLineEdit:hover {
+    border: 2px solid #5EEAD4;
+    background-color: #FFFFFF;
+}
+
+QLineEdit:focus {
+    border: 2px solid #14B8A6;
+    background-color: #FFFFFF;
+}
+
+/* Tabela de Produtos (QTableWidget) */
+QTableWidget {
+    background-color: #FFFFFF;
+    alternate-background-color: #F8F9FA;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    gridline-color: #EDF2F7;
+    color: #1A202C;
+    font-size: 13px;
+    selection-background-color: #14B8A6;
+    selection-color: #FFFFFF;
+    padding: 4px;
+}
+
+/* Cabeçalho da Tabela */
+QHeaderView::section {
+    background-color: #F1F5F9;
+    color: #0F766E;
+    padding: 10px;
+    font-weight: bold;
+    border: none;
+    border-bottom: 2px solid #CBD5E1;
+}
+
+/* Botão Refresh (Verde Principal do Farmax) */
+QPushButton#btn_refresh {
+    background-color: #14B8A6;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 10px 16px;
+    border: none;
+}
+
+QPushButton#btn_refresh:hover {
+    background-color: #0D9488;
+}
+
+QPushButton#btn_refresh:pressed {
+    background-color: #0F766E;
+}
+
+/* Botão Back */
+QPushButton#btn_back {
+    background-color: #F1F5F9;
+    color: #0F766E;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid #CCFBF1;
+    border-radius: 10px;
+    padding: 6px 12px;
+}
+
+QPushButton#btn_back:hover {
+    background-color: #CCFBF1;
+    color: #115E59;
+    border: 1px solid #99F6E4;
+}
+
+QPushButton#btn_back:pressed {
+    background-color: #99F6E4;
+}</string>
+     </property>
+     <widget class="QFrame" name="frame">
+      <property name="geometry">
+       <rect>
+        <x>80</x>
+        <y>30</y>
+        <width>1251</width>
+        <height>781</height>
+       </rect>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::StyledPanel</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Raised</enum>
+      </property>
+      <widget class="QPushButton" name="btn_refresh">
+       <property name="geometry">
+        <rect>
+         <x>1080</x>
+         <y>150</y>
+         <width>111</width>
+         <height>51</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>REFRESH</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="label">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>30</y>
+         <width>341</width>
+         <height>171</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="pixmap">
+        <pixmap>../IMG/clientLogin/farmaxDrugstore.png</pixmap>
+       </property>
+       <property name="scaledContents">
+        <bool>true</bool>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btn_back">
+       <property name="geometry">
+        <rect>
+         <x>1070</x>
+         <y>30</y>
+         <width>141</width>
+         <height>51</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>BACK</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="label_title">
+       <property name="geometry">
+        <rect>
+         <x>520</x>
+         <y>60</y>
+         <width>401</width>
+         <height>41</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>PRODUCT SEARCH SYSTEM</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignCenter</set>
+       </property>
+      </widget>
+      <widget class="QLineEdit" name="lineEdit">
+       <property name="geometry">
+        <rect>
+         <x>360</x>
+         <y>140</y>
+         <width>691</width>
+         <height>71</height>
+        </rect>
+       </property>
+       <property name="placeholderText">
+        <string>Search product by name...</string>
+       </property>
+      </widget>
+      <widget class="QTableWidget" name="tableWidget">
+       <property name="geometry">
+        <rect>
+         <x>20</x>
+         <y>240</y>
+         <width>1211</width>
+         <height>501</height>
+        </rect>
+       </property>
+       <column>
+        <property name="text">
+         <string>Product ID</string>
+        </property>
+        <property name="font">
+         <font>
+          <weight>50</weight>
+          <bold>false</bold>
+         </font>
+        </property>
+       </column>
+       <column>
+        <property name="text">
+         <string>Product Name</string>
+        </property>
+        <property name="font">
+         <font>
+          <weight>50</weight>
+          <bold>false</bold>
+         </font>
+        </property>
+       </column>
+       <column>
+        <property name="text">
+         <string>Price ($)</string>
+        </property>
+        <property name="font">
+         <font>
+          <weight>50</weight>
+          <bold>false</bold>
+         </font>
+        </property>
+       </column>
+       <column>
+        <property name="text">
+         <string>Stock Quantity</string>
+        </property>
+        <property name="font">
+         <font>
+          <weight>50</weight>
+          <bold>false</bold>
+         </font>
+        </property>
+       </column>
+      </widget>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

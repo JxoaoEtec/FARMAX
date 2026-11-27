@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Farmax Center - Client Login</title>
+
+    <!-- Arquivo CSS da tela -->
+    <link rel="stylesheet" href="CSS/clientLogin.css">
+
+    <!-- Arquivos JavaScript -->
+    <script src="JS/functions.js" defer></script>
+    <script src="JS/clientLogin.js" defer></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="login-header">
+        <section class="login-header-content">
+
+            <img class="farmax-logo" src="IMG/farmaxLogo.png" alt="Farmax Drugstore">
+
+            <h1 class="login-title">Client Login</h1>
+
+            <button class="back-button" type="button" onclick="changeScreen('accountType.html')">
+                <img src="IMG/clientLogin/return.png" alt="Return">
+            </button>
+
+        </section>
+    </header>
+
+    <!-- Mensagem de notificação -->
+    <div id="toast-popup" class="toast">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="login-main">
+
+        <section class="login-card">
+
+            <form class="login-form" id="client-login-form" action="PHP/clientLogin.php" method="post">
+
+                <!-- CAMPOS DE PREENCHIMENTO -->
+                <section class="login-fields">
+
+                    <div class="form-group">
+                        <label for="clientEmail">        
+                            <img class="field-icon" id="email-icon" src="IMG/clientLogin/email.png" alt="email" aria-hidden="true" >
+                            E-mail
+                        </label>
+
+                        <input id="clientEmail" name="clientEmail" type="email" placeholder="Insert your E-mail" autocomplete="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clientPass">
+                            <img class="field-icon" id="password-icon" src="IMG/clientLogin/password.png" alt="" aria-hidden="true">
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+                            <input id="clientPass" name="clientPass" type="password" placeholder="Insert your password">
+                    
+                            <button class="toggle-password" type="button" id="togglePassword" aria-label="Show password">
+                                <img class="password-icon" id="eyeIcon" src="IMG/eye.png" alt="eye">
+                            </button>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- AÇÕES DO LOGIN -->
+                <nav class="login-actions">
+
+                    <button class="login-button" type="submit">
+                        <img id="enter-icon" src="IMG/clientLogin/enter.png" alt="enter">
+                        <span>Enter</span>
+                    </button>
+
+                    <div class="register-link">
+                        <span>Don't have an account?</span>
+
+                        <a href="clientRegister.html">
+                            Create an account
+                        </a>
+                    </div>
+
+                </nav>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

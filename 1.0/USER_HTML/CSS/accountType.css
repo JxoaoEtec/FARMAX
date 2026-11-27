@@ -1,0 +1,589 @@
+
+/* =========================================================
+   FARMAX CENTER — accountType.css
+   Tela inicial de seleção de acesso.
+   Título centralizado, card à esquerda e botões
+   sobrepostos à lateral direita.
+   ========================================================= */
+
+
+/* =========================================================
+   01. ANIMAÇÕES DE ENTRADA
+   ========================================================= */
+
+/* Entrada suave do título */
+.header {
+    animation: fadeIn 0.8s ease-out both;
+}
+
+/* Entrada vertical do card */
+.welcome-card {
+    animation: slideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+/* Entrada horizontal dos botões */
+.client-button {
+    animation: slideInRight 0.7s ease-out 0.3s both;
+}
+
+.admin-button {
+    animation: slideInRight 0.7s ease-out 0.48s both;
+}
+
+/* Animação de opacidade */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Animação de subida do card */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animação de entrada dos botões */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Desativa as animações quando o usuário prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    .header,
+    .welcome-card,
+    .client-button,
+    .admin-button {
+        animation: none;
+    }
+}
+
+
+/* =========================================================
+   02. CORES
+   ========================================================= */
+
+:root {
+    --aqua: #59e0d6;
+    --aqua-border: #08c8bd;
+    --aqua-admin: #2fc1b8;
+    --aqua-admin-border: #0ba99f;
+    --text: #103d39;
+    --text-muted: #70aaa5;
+    --white: #ffffff;
+}
+
+
+/* =========================================================
+   03. RESET E CONFIGURAÇÕES GERAIS
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    padding: 34px 32px 70px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    overflow-x: hidden;
+
+    /* Fundo claro com formas aqua nos cantos */
+    background:
+        radial-gradient(ellipse 380px 330px at -80px -70px,
+            rgba(151, 232, 224, 0.62) 0%, rgba(151, 232, 224, 0.42) 65%,
+            transparent 66%),
+        radial-gradient(ellipse 390px 340px at calc(100% + 90px) calc(100% + 90px),
+            rgba(151, 232, 224, 0.55) 0%, rgba(151, 232, 224, 0.35) 65%,
+            transparent 66%),
+        linear-gradient(120deg, #effdfa 0%, #f9fffe 48%, #e8faf7 100%);
+}
+
+
+/* =========================================================
+   04. TÍTULO SUPERIOR
+   ========================================================= */
+
+.header {
+    width: 100%;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.header-title {
+    display: inline-block;
+    color: #09aaa3;
+    font-size: clamp(3rem, 7.3vw, 7.4rem);
+    font-weight: 850;
+    line-height: 1.05;
+    letter-spacing: -4px;
+    text-shadow: 0 8px 22px rgba(8, 185, 173, 0.12);
+}
+
+
+/* =========================================================
+   05. ÁREA PRINCIPAL
+   ========================================================= */
+
+.main {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+
+
+/* =========================================================
+   06. CARD PRINCIPAL
+   Mantém o card à esquerda e reserva espaço para os botões.
+   ========================================================= */
+
+.welcome-card {
+    position: relative;
+    width: min(970px, calc(100vw - 80px));
+    min-height: 540px;
+    margin-right: 250px;
+    padding: 54px 60px;
+    display: block;
+
+    background: rgba(255, 255, 255, 0.88);
+    border: 4px solid rgba(176, 237, 231, 0.88);
+    border-radius: 30px;
+    box-shadow: 0 22px 45px rgba(32, 155, 145, 0.15);
+}
+
+
+/* =========================================================
+   07. CONTEÚDO DO CARD
+   ========================================================= */
+
+.welcome-content {
+    width: 100%;
+    max-width: 580px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.welcome-title {
+    color: #103d39;
+    font-size: clamp(2.6rem, 4.1vw, 4rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+}
+
+.welcome-subtitle {
+    margin-top: 12px;
+    color: var(--text-muted);
+    font-size: clamp(1.2rem, 2.1vw, 2.05rem);
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+
+/* =========================================================
+   08. IMAGEM DE MEDICAMENTOS
+   ========================================================= */
+
+.medicine-image {
+    display: block;
+    width: 100%;
+    max-width: 620px;
+    height: 266px;
+    margin-top: 38px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 17px;
+    box-shadow: 0 5px 18px rgba(20, 100, 91, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Efeito de destaque da imagem (desativado)
+.medicine-image:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(20, 100, 91, 0.12);
+}
+*/
+
+
+/* =========================================================
+   09. POSICIONAMENTO DOS BOTÕES
+   Sobrepõe os botões à lateral direita do card.
+   ========================================================= */
+
+.navigation-buttons {
+    position: absolute;
+    z-index: 2;
+    top: 92px;
+    left: calc(100% - 250px);
+    width: 522px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+
+/* =========================================================
+   10. ESTILO DOS BOTÕES
+   ========================================================= */
+
+.navigation-button {
+    width: 100%;
+    min-height: 134px;
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    padding: 22px 28px;
+
+    border: 4px solid var(--aqua-border);
+    border-radius: 20px 78px 78px 20px;
+    background: linear-gradient(110deg, #62e2d9 0%, #4bd8d0 100%);
+    color: #063f3c;
+    font-family: inherit;
+    font-size: clamp(1rem, 1.55vw, 1.65rem);
+    font-weight: 650;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 16px 28px rgba(9, 172, 162, 0.2);
+    transition:
+        background 0.22s ease,
+        transform 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+
+/* Ícone com espaço reservado e divisória vertical */
+.button-icon {
+    flex: 0 0 80px;
+    width: 85px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 25px;
+    border-right: 2px solid rgba(8, 125, 119, 0.35);
+}
+
+/* Ajuste dos ícones em SVG ou PNG */
+.button-icon svg,
+img.button-icon {
+    display: block;
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+/* Área de texto do botão */
+.button-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    line-height: 1.25;
+}
+
+/* Seta posicionada no lado direito */
+.button-arrow {
+    flex: 0 0 auto;
+    margin-left: auto;
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1;
+    transition: transform 0.22s ease;
+}
+
+
+/* =========================================================
+   11. BOTÃO ADMINISTRATOR
+   Utiliza uma tonalidade aqua um pouco mais escura.
+   ========================================================= */
+
+.admin-button {
+    background: linear-gradient(110deg, #36c9c0 0%, #2abbb3 100%);
+    border-color: var(--aqua-admin-border);
+}
+
+
+/* =========================================================
+   12. EFEITOS DE INTERAÇÃO
+   ========================================================= */
+
+/* Transições suaves dos botões */
+.navigation-button {
+    transition:
+        translate 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease,
+        background 0.25s ease;
+}
+
+/* Deslocamento e destaque ao passar o mouse */
+.navigation-button:hover {
+    translate: 8px 0;
+    filter: brightness(1.04);
+    box-shadow: 0 19px 34px rgba(9, 172, 162, 0.27);
+}
+
+/* Efeito do botão Client */
+.client-button:hover {
+    background: linear-gradient(
+        110deg,
+        #4ed8ce 0%,
+        #32cfc5 100%
+    );
+}
+
+/* Efeito do botão Administrator */
+.admin-button:hover {
+    background: linear-gradient(
+        110deg,
+        #2dc2b9 0%,
+        #1aafa6 100%
+    );
+}
+
+/* Movimento da seta ao passar o mouse */
+.button-arrow {
+    transition: transform 0.25s ease;
+}
+
+.navigation-button:hover .button-arrow {
+    transform: translateX(5px);
+}
+
+/* Efeito visual ao pressionar o botão */
+.navigation-button:active {
+    translate: 4px 0;
+    filter: brightness(0.94);
+    box-shadow: 0 5px 12px rgba(9, 172, 162, 0.18);
+}
+
+/* Destaque de foco para navegação pelo teclado */
+.navigation-button:focus-visible {
+    outline: 3px solid #087f77;
+    outline-offset: 5px;
+}
+
+/* Remove transições quando o usuário prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    .navigation-button,
+    .button-arrow {
+        transition: none !important;
+    }
+}
+
+
+/* =========================================================
+   13. TELAS MÉDIAS
+   Reorganiza os botões abaixo do conteúdo do card.
+   ========================================================= */
+
+@media (max-width: 1180px) {
+    body {
+        padding: 30px 28px 50px;
+    }
+
+    .header {
+        margin-bottom: 34px;
+    }
+
+    .header-title {
+        letter-spacing: -2px;
+    }
+
+    .welcome-card {
+        width: min(760px, calc(100vw - 56px));
+        min-height: 0;
+        margin-right: 0;
+        padding: 42px;
+    }
+
+    .welcome-content {
+        max-width: none;
+    }
+
+    .navigation-buttons {
+        position: static;
+        width: 100%;
+        margin-top: 32px;
+        gap: 16px;
+    }
+
+    .navigation-button {
+        min-height: 90px;
+        border-radius: 18px 52px 52px 18px;
+        font-size: 1.1rem;
+    }
+
+    .medicine-image {
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 8;
+    }
+}
+
+
+/* =========================================================
+   14. CELULARES
+   Ajusta os espaços e elementos para telas pequenas.
+   ========================================================= */
+
+@media (max-width: 600px) {
+    body {
+        padding: 24px 16px 38px;
+    }
+
+    .header {
+        margin-bottom: 24px;
+    }
+
+    .header-title {
+        font-size: clamp(2.4rem, 10vw, 3.8rem);
+        letter-spacing: -1.5px;
+    }
+
+    .welcome-card {
+        width: 100%;
+        padding: 26px 20px;
+        border-width: 2px;
+        border-radius: 23px;
+    }
+
+    .welcome-title {
+        font-size: clamp(2rem, 8vw, 2.8rem);
+        letter-spacing: -1px;
+    }
+
+    .welcome-subtitle {
+        margin-top: 9px;
+        font-size: 1.08rem;
+    }
+
+    .medicine-image {
+        margin-top: 22px;
+        aspect-ratio: 4 / 3;
+        border-radius: 13px;
+    }
+
+    .navigation-buttons {
+        margin-top: 24px;
+        gap: 13px;
+    }
+
+    .navigation-button {
+        min-height: 76px;
+        gap: 12px;
+        padding: 14px 15px;
+        border-width: 2px;
+        border-radius: 15px 38px 38px 15px;
+        font-size: 0.98rem;
+    }
+
+    .button-icon {
+        flex-basis: 45px;
+        width: 45px;
+        height: 38px;
+        padding-right: 10px;
+    }
+
+    .button-icon svg,
+    img.button-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .button-arrow {
+        font-size: 1.5rem;
+    }
+}
+
+
+/* =========================================================
+   15. ACESSIBILIDADE
+   Remove transições para usuários que preferem menos movimento.
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
+
+
+/* =========================================================
+   16. CENTRALIZAÇÃO DO CONJUNTO EM TELAS GRANDES
+   Centraliza o título e toda a composição na janela.
+   ========================================================= */
+
+@media (min-width: 1181px) {
+
+    /* Centraliza o conteúdo na horizontal e na vertical */
+    body {
+        width: 100%;
+        height: 100vh;
+        min-height: 100vh;
+
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        align-content: center;
+        justify-items: center;
+        row-gap: 35px;
+
+        padding: 30px 32px;
+    }
+
+    /* Título superior */
+    .header {
+        width: 100%;
+        margin: 0;
+        text-align: center;
+    }
+
+    /* Área que contém o card e os botões */
+    .main {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0;
+
+        position: static;
+        left: auto;
+    }
+
+    /* Ajusta a posição do card para centralizar
+       também os botões que ultrapassam sua lateral */
+    .welcome-card {
+        margin-right: 0;
+        left: -136px;
+    }
+}

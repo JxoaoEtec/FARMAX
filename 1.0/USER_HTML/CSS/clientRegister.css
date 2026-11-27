@@ -1,0 +1,907 @@
+/* =========================================================
+   FARMAX CENTER — TELA DE CADASTRO
+   Arquivo: CSS/register.css
+
+   Organização:
+   1. Variáveis de cores e medidas
+   2. Configurações gerais
+   3. Fundo da página
+   4. Cabeçalho da página
+   5. Card principal
+   6. Formulário e campos
+   7. Endereço
+   8. Termos e botão
+   9. Link para login
+   10. Campo de senha e botão de olho
+   11. Pop-up de notificação
+   12. Responsividade
+   13. Acessibilidade
+   14. Animações da tela de cadastro
+   ========================================================= */
+
+
+/* =========================================================
+   1. VARIÁVEIS
+   Altere estes valores para personalizar a aparência geral.
+   ========================================================= */
+
+   :root {
+    /* Cores principais da identidade visual Farmax */
+    --color-primary: #08b5a8;
+    --color-primary-hover: #079e94;
+    --color-primary-light: #c9f5ef;
+
+    /* Cores de textos */
+    --color-text: #104c49;
+    --color-text-secondary: #70aaa7;
+
+    /* Cores dos elementos */
+    --color-background: #f1fbf9;
+    --color-card: rgba(255, 255, 255, 0.88);
+    --color-input: rgba(240, 250, 248, 0.65);
+    --color-border: #b9eee8;
+    --color-white: #ffffff;
+
+    /* Sombras */
+    --shadow-card: 0 18px 45px rgba(0, 150, 137, 0.10);
+    --shadow-button: 0 7px 16px rgba(0, 160, 145, 0.13);
+
+    /* Arredondamento dos elementos */
+    --radius-card: 25px;
+    --radius-input: 10px;
+    --radius-button: 40px;
+
+    /* Largura máxima do formulário */
+    --container-width: 924px;
+
+    /* Configuração das transições */
+    --transition-fast: 0.2s ease;
+}
+
+
+/* =========================================================
+   2. CONFIGURAÇÕES GERAIS
+   Remove margens padrão e facilita o cálculo dos tamanhos.
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    padding: 32px 20px 45px;
+
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: var(--color-text);
+
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 12% 8%,
+            rgba(177, 244, 235, 0.50) 0%,
+            rgba(177, 244, 235, 0.12) 22%,
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 90% 92%,
+            rgba(169, 242, 231, 0.42) 0%,
+            rgba(169, 242, 231, 0.10) 25%,
+            transparent 46%
+        ),
+        linear-gradient(
+            135deg,
+            #eefbf8 0%,
+            #f8fdfc 48%,
+            #e9faf6 100%
+        );
+}
+
+
+/* =========================================================
+   3. FUNDO DA PÁGINA
+   Combina degradês e formas suaves para não depender apenas
+   de círculos decorativos.
+   ========================================================= */
+
+/* As cores do fundo podem ser alteradas nas variáveis acima */
+
+
+/* =========================================================
+   4. CABEÇALHO DA PÁGINA
+   Mantém a logo à esquerda e o título à direita,
+   seguindo o estilo da tela Client Login.
+   ========================================================= */
+
+.register-header {
+    width: 100%;
+    margin: 0 auto 30px;
+}
+
+.register-header-content {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 38px;
+
+    width: 100%;
+    max-width: 1050px;
+    min-height: 125px;
+
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Logo da farmácia */
+.register-logo {
+    display: block;
+    flex-shrink: 0;
+
+    width: 340px;
+    max-width: 38%;
+    height: 125px;
+
+    object-fit: contain;
+}
+
+/* Título Create Your Account */
+.register-title {
+    padding-left: 40px;
+    border-left: 2px solid #c7eeea;
+
+    color: var(--color-text);
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    text-align: left;
+}
+
+
+/* =========================================================
+   5. CARD PRINCIPAL
+   Mantém o formulário centralizado e com proporções próximas
+   às da imagem de referência.
+   ========================================================= */
+
+.register-main {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    width: 100%;
+}
+
+.register-card {
+    width: 100%;
+    max-width: var(--container-width);
+
+    padding: 30px 36px 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    background: var(--color-card);
+    border: 2px solid rgba(181, 239, 232, 0.85);
+    border-radius: var(--radius-card);
+
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(8px);
+
+    transition:
+        box-shadow var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+/* Realce discreto ao passar o mouse pelo card */
+.register-card:hover {
+    border-color: rgba(139, 222, 213, 0.95);
+    box-shadow: 0 21px 48px rgba(0, 150, 137, 0.13);
+}
+
+/* Subtítulo do cadastro
+.register-subtitle {
+    margin-bottom: 2px;
+
+    color: var(--color-text-secondary);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+} */
+
+
+/* =========================================================
+   6. FORMULÁRIO E CAMPOS
+   Duas colunas para aproveitar melhor o espaço horizontal.
+   ========================================================= */
+
+.register-form {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+    row-gap: 24px;
+}
+
+.form-group {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.form-group input,
+.register-form select,
+.register-form textarea {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+
+    padding: 0 16px;
+
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 0.95rem;
+
+    background: var(--color-input);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-input);
+
+    outline: none;
+
+    /* Transições suaves dos campos */
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+/* Ajusta a altura das áreas de texto */
+.register-form textarea {
+    min-height: 90px;
+    padding-top: 14px;
+    resize: vertical;
+}
+
+/* Aparência do texto de exemplo dentro dos campos */
+.form-group input::placeholder,
+.register-form textarea::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 1;
+}
+
+/* Realce discreto quando o mouse passa pelo campo */
+.register-form input:not([type="checkbox"]):hover,
+.register-form select:hover,
+.register-form textarea:hover {
+    border-color: #b7dedb;
+}
+
+/* Destaque discreto ao selecionar um campo */
+.register-form input:not([type="checkbox"]):focus,
+.register-form select:focus,
+.register-form textarea:focus {
+    background-color: #eff8f6;
+    border-color: #8bded5;
+
+    box-shadow: 0 0 0 4px rgba(22, 198, 185, 0.10);
+}
+
+/* Mantém o destaque quando o mouse também está sobre o campo */
+.register-form input:not([type="checkbox"]):focus:hover,
+.register-form select:focus:hover,
+.register-form textarea:focus:hover {
+    border-color: #8bded5;
+}
+
+/* Destaque ao navegar pelos campos com o teclado */
+.register-form input:not([type="checkbox"]):focus-visible,
+.register-form select:focus-visible,
+.register-form textarea:focus-visible {
+    outline: 2px solid rgba(8, 181, 168, 0.45);
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   7. ENDEREÇO
+   Faz os campos de endereço ocuparem as duas colunas.
+   ========================================================= */
+
+.info-group {
+    grid-column: 1 / -1;
+}
+
+.info-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+/* =========================================================
+   8. TERMOS E BOTÃO DE CADASTRO
+   Mantém os termos pequenos e o botão destacado.
+   ========================================================= */
+
+.terms {
+    width: 100%;
+    margin-top: 26px;
+    margin-bottom: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--color-text);
+    font-size: 0.88rem;
+    line-height: 1.4;
+}
+
+.terms input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+/* Aparência e transição dos links dos termos */
+.terms a,
+.terms-link,
+.terms-checkbox a {
+    color: #08a99e;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition:
+        color var(--transition-fast),
+        text-decoration-color var(--transition-fast);
+}
+
+/* Realce ao passar o mouse nos links dos termos */
+.terms a:hover,
+.terms-link:hover,
+.terms-checkbox a:hover {
+    color: #087f77;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+}
+
+/* Área que organiza os termos e o botão */
+.register-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 1fr);
+    align-items: center;
+    gap: 28px;
+
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Botão de criação da conta */
+.register-button {
+    margin-top: 10px;
+
+    width: 100%;
+    min-height: 58px;
+    padding: 14px 24px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--color-white);
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+
+    background: linear-gradient(
+        110deg,
+        var(--color-primary) 0%,
+        #0bb9aa 100%
+    );
+
+    border: none;
+    border-radius: var(--radius-button);
+    box-shadow: var(--shadow-button);
+
+    cursor: pointer;
+
+    /* Transições do botão */
+    transition:
+        background var(--transition-fast),
+        box-shadow var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+/* Cor, sombra e elevação ao passar o mouse */
+.register-button:hover {
+    background: linear-gradient(
+        110deg,
+        #13bbae 0%,
+        #079f94 100%
+    );
+
+    box-shadow: 0 12px 25px rgba(17, 188, 175, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Efeito discreto ao pressionar */
+.register-button:active {
+    transform: scale(0.985);
+    box-shadow: 0 5px 12px rgba(17, 188, 175, 0.18);
+}
+
+/* Destaque ao navegar pelo botão com o teclado */
+.register-button:focus-visible {
+    outline: 2px solid #087f77;
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   9. LINK PARA ENTRAR EM UMA CONTA EXISTENTE
+   ========================================================= */
+
+.login-link {
+    margin-top: -15px;
+
+    color: var(--color-text);
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+/* Aparência e transição do link Sign in */
+.login-link a,
+.sign-in-link,
+.register-footer a {
+    color: var(--color-primary-hover);
+    font-weight: 700;
+    text-decoration: none;
+
+    transition:
+        color var(--transition-fast),
+        text-decoration-color var(--transition-fast);
+}
+
+/* Realce ao passar o mouse pelo link */
+.login-link a:hover,
+.sign-in-link:hover,
+.register-footer a:hover {
+    color: #087f77;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Destaque ao navegar pelos links com o teclado */
+.login-link a:focus-visible,
+.sign-in-link:focus-visible,
+.register-footer a:focus-visible,
+.terms a:focus-visible,
+.terms-link:focus-visible,
+.terms-checkbox a:focus-visible {
+    outline: 2px solid #087f77;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* =========================================
+   10. CAMPO DE SENHA E BOTÃO DO OLHO
+   ========================================= */
+
+/* Mantém o input e o botão dentro do mesmo espaço */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Reserva espaço à direita para o botão do olho */
+.password-wrapper input {
+    display: block;
+    width: 100%;
+    padding-right: 60px;
+}
+
+/* Posiciona o olho dentro do campo de senha */
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+
+    cursor: pointer;
+}
+
+/* Imagem do olho */
+.toggle-password img {
+    display: block;
+
+    width: 25px;
+    height: 25px;
+
+    object-fit: contain;
+}
+
+/* Efeito ao passar o mouse no olho */
+.toggle-password:hover img {
+    opacity: 0.65;
+}
+
+/* Destaque de acessibilidade pelo teclado */
+.toggle-password:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 2px;
+}
+
+/*  =========================================================
+    11. POPUP DE NOTIFICAÇÃO 
+    =========================================================*/
+
+.toast {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+
+    max-width: 400px;
+    padding: 16px 22px;
+
+    border-radius: 12px;
+
+    color: #ffffff;
+    font-weight: 600;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(-10px);
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0.3s ease;
+
+    z-index: 9999;
+}
+
+/* Makes the notification visible */
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+/* Successful registration */
+.toast.success {
+    background: #008f80;
+}
+
+/* Registration errors */
+.toast.error {
+    background: #c0392b;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+
+    .toast {
+        top: 15px;
+        right: 15px;
+        left: 15px;
+
+        max-width: none;
+    }
+
+}
+
+/* =========================================================
+   12. RESPONSIVIDADE
+   Em telas menores, os campos passam para uma única coluna.
+   ========================================================= */
+
+/* Notebooks e telas com altura reduzida */
+@media (max-height: 850px) and (min-width: 701px) {
+    body {
+        padding-top: 18px;
+        padding-bottom: 24px;
+    }
+
+    .register-header {
+        margin-bottom: 22px;
+    }
+
+    .register-header-content {
+        min-height: 110px;
+    }
+
+    .register-logo {
+        height: 105px;
+    }
+
+    .register-title {
+        font-size: clamp(2rem, 3.4vw, 3rem);
+    }
+
+    .register-card {
+        padding-top: 24px;
+        padding-bottom: 24px;
+    }
+
+    .register-subtitle {
+        margin-bottom: 20px;
+        font-size: 1.05rem;
+    }
+
+    .register-form {
+        row-gap: 18px;
+    }
+
+    .form-group {
+        gap: 7px;
+    }
+
+    .form-group input,
+    .register-form select {
+        min-height: 46px;
+    }
+
+    .terms {
+        margin-top: 20px;
+    }
+
+    .register-button {
+        min-height: 52px;
+    }
+}
+
+/* Celulares e telas estreitas */
+@media (max-width: 700px) {
+    body {
+        padding: 20px 12px 28px;
+    }
+
+    .register-header {
+        margin-bottom: 20px;
+    }
+
+    .register-header-content {
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+
+        min-height: auto;
+        padding: 0;
+    }
+
+    .register-logo {
+        width: 240px;
+        max-width: 75%;
+        height: 85px;
+    }
+
+    .register-title {
+        padding-left: 0;
+        border-left: none;
+
+        font-size: clamp(1.8rem, 7vw, 2.5rem);
+        letter-spacing: -0.7px;
+        text-align: center;
+    }
+
+    .register-card {
+        padding: 24px 20px;
+        border-radius: 20px;
+    }
+
+    .register-subtitle {
+        margin-bottom: 22px;
+        font-size: 1rem;
+    }
+
+    .register-form {
+        grid-template-columns: 1fr;
+        row-gap: 18px;
+    }
+
+    .address-group {
+        grid-column: auto;
+    }
+
+    .terms {
+        align-items: flex-start;
+        font-size: 0.82rem;
+    }
+
+    .register-actions {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 18px;
+    }
+
+    .register-button {
+        min-height: 52px;
+        font-size: 1rem;
+    }
+
+    .login-link {
+        margin-top: 22px;
+        text-align: center;
+    }
+}
+
+
+/* =========================================================
+   13. ACESSIBILIDADE
+   Respeita a preferência do usuário por menos movimento.
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .register-card,
+    .form-group input,
+    .register-form select,
+    .register-form textarea,
+    .register-button,
+    .terms a,
+    .terms-link,
+    .terms-checkbox a,
+    .login-link a,
+    .sign-in-link,
+    .register-footer a {
+        transition: none;
+    }
+
+    .register-card:hover,
+    .register-button:hover,
+    .register-button:active {
+        transform: none;
+    }
+}
+
+
+
+/* =========================================================
+   14. ANIMAÇÕES DA TELA DE CADASTRO
+   Todos os elementos surgem de cima para baixo.
+   ========================================================= */
+
+/* Logo e título descem suavemente */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        translate: 0 -30px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* Card desce e aparece suavemente */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Entrada dos elementos sem deslocamento */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Logo e título */
+.register-main > header {
+    animation: fadeInDown 0.8s ease both;
+}
+
+/* Card principal */
+.register-card {
+    animation: fadeInUp 0.9s ease 0.15s both;
+}
+
+/* Subtítulo */
+.register-header {
+    animation: fadeInDown 0.7s ease 0.3s both;
+}
+
+/* Campos do formulário */
+.register-form .form-group {
+    animation: fadeInDown 0.6s ease both;
+}
+
+/* Efeito cascata nos campos */
+.register-form .form-group:nth-child(1) {
+    animation-delay: 0.25s;
+}
+
+.register-form .form-group:nth-child(2) {
+    animation-delay: 0.35s;
+}
+
+.register-form .form-group:nth-child(3) {
+    animation-delay: 0.45s;
+}
+
+.register-form .form-group:nth-child(4) {
+    animation-delay: 0.55s;
+}
+
+.register-form .form-group:nth-child(5) {
+    animation-delay: 0.65s;
+}
+
+.register-form .form-group:nth-child(6) {
+    animation-delay: 0.75s;
+}
+
+/* Termos */
+.terms {
+    animation: fadeInDown 0.6s ease 0.75s both;
+}
+
+/* Botão de cadastro */
+.register-button {
+    animation: fadeInDown 0.7s ease 0.85s both;
+}
+
+/* Respeita a preferência por menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    .register-main > header,
+    .register-card,
+    .register-header,
+    .register-form .form-group,
+    .terms,
+    .register-button {
+        animation: none !important;
+    }
+}

@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1876</width>
+    <height>882</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true"/>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="0" column="0">
+    <widget class="QWidget" name="widget" native="true">
+     <property name="styleSheet">
+      <string notr="true">/* ==========================================
+   1. FUNDO DA JANELA (Sem sobras cinzas)
+   ================================---------- */
+QWidget {
+    background-color: #E8F8F5;
+}
+
+/* ==========================================
+   2. CARTÃO BRANCO CENTRAL
+   ================================---------- */
+QFrame#frame {
+    background-color: #FFFFFF;
+    border-radius: 24px;
+    border: 1px solid rgba(20, 184, 166, 0.15);
+}
+
+/* ==========================================
+   3. TIPOGRAFIA GERAL
+   ================================---------- */
+QLabel {
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    background-color: transparent;
+}
+
+/* Título Administrator Login bem grande e destacado */
+QLabel#lbl_titulo_topo {
+    font-size: 28px;
+    font-weight: 800;
+    color: #0B221E;
+}
+
+QLabel#lbl_taxid, QLabel#lbl_password {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2D3748;
+}
+
+/* ==========================================
+   4. CAIXAS DE TEXTO (Com Hover e Focus corretos)
+   ================================---------- */
+QLineEdit#txt_taxid, QLineEdit#txt_password {
+    background-color: #F8F9FA;
+    color: #1A202C;
+    font-size: 14px;
+    border: 2px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 10px 14px;
+}
+
+QLineEdit::placeholder {
+    color: #A0AEC0;
+}
+
+/* Hover: Verde-água suave da paleta */
+QLineEdit#txt_taxid:hover, QLineEdit#txt_password:hover {
+    border: 2px solid #5EEAD4;
+    background-color: #FFFFFF;
+}
+
+/* Focus: Verde principal do Farmax */
+QLineEdit#txt_taxid:focus, QLineEdit#txt_password:focus {
+    border: 2px solid #14B8A6;
+    background-color: #FFFFFF;
+}
+
+/* ==========================================
+   5. BOTÃO ENTER
+   ================================---------- */
+QPushButton#btn_enter {
+    background-color: #14B8A6;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+QPushButton#btn_enter:hover {
+    background-color: #0D9488;
+}
+
+QPushButton#btn_enter:pressed {
+    background-color: #0F766E;
+}
+
+/* ==========================================
+   6. BOTÃO DE VOLTAR (btn_back)
+   ================================---------- */
+QPushButton#btn_back {
+    background-color: #F1F5F9;
+    color: #0F766E;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid #CCFBF1;
+    border-radius: 10px;
+    padding: 6px 12px;
+}
+
+QPushButton#btn_back:hover {
+    background-color: #CCFBF1;
+    color: #115E59;
+    border: 1px solid #99F6E4;
+}
+
+QPushButton#btn_back:pressed {
+    background-color: #99F6E4;
+}
+
+/* ==========================================
+   7. LINK DE AJUDA (Forgot your password?)
+   ================================---------- */
+QLabel#lbl_forg_password {
+    color: #0D9488;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QLabel#lbl_forg_password:hover {
+    color: #0F766E;
+    text-decoration: underline;
+}</string>
+     </property>
+     <widget class="QFrame" name="frame">
+      <property name="geometry">
+       <rect>
+        <x>400</x>
+        <y>100</y>
+        <width>731</width>
+        <height>631</height>
+       </rect>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::StyledPanel</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Raised</enum>
+      </property>
+      <widget class="QLabel" name="lbl_taxid">
+       <property name="geometry">
+        <rect>
+         <x>90</x>
+         <y>210</y>
+         <width>81</width>
+         <height>21</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>TAX ID</string>
+       </property>
+      </widget>
+      <widget class="QLineEdit" name="txt_taxid">
+       <property name="geometry">
+        <rect>
+         <x>30</x>
+         <y>250</y>
+         <width>671</width>
+         <height>61</height>
+        </rect>
+       </property>
+       <property name="placeholderText">
+        <string>Insert your Tax id</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="lbl_password">
+       <property name="geometry">
+        <rect>
+         <x>90</x>
+         <y>350</y>
+         <width>81</width>
+         <height>21</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Password</string>
+       </property>
+      </widget>
+      <widget class="QLineEdit" name="txt_password">
+       <property name="geometry">
+        <rect>
+         <x>30</x>
+         <y>380</y>
+         <width>671</width>
+         <height>61</height>
+        </rect>
+       </property>
+       <property name="echoMode">
+        <enum>QLineEdit::Password</enum>
+       </property>
+       <property name="placeholderText">
+        <string>Insert your password</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btn_enter">
+       <property name="geometry">
+        <rect>
+         <x>230</x>
+         <y>490</y>
+         <width>271</width>
+         <height>61</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Enter</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="lbl_forg_password">
+       <property name="geometry">
+        <rect>
+         <x>290</x>
+         <y>560</y>
+         <width>161</width>
+         <height>31</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Forgot your password?</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="lbl_logo">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>0</y>
+         <width>251</width>
+         <height>111</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="pixmap">
+        <pixmap>../IMG/accountType/farmaxDrugstore.png</pixmap>
+       </property>
+       <property name="scaledContents">
+        <bool>true</bool>
+       </property>
+      </widget>
+      <widget class="QLabel" name="lbl_titulo_topo">
+       <property name="geometry">
+        <rect>
+         <x>190</x>
+         <y>110</y>
+         <width>351</width>
+         <height>61</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>ADMINISTRATOR LOGIN</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="lbl_icon_taxid">
+       <property name="geometry">
+        <rect>
+         <x>40</x>
+         <y>200</y>
+         <width>31</width>
+         <height>31</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="pixmap">
+        <pixmap>../IMG/accountType/icon-client.png</pixmap>
+       </property>
+       <property name="scaledContents">
+        <bool>true</bool>
+       </property>
+      </widget>
+      <widget class="QLabel" name="lbl_icon_password">
+       <property name="geometry">
+        <rect>
+         <x>40</x>
+         <y>340</y>
+         <width>31</width>
+         <height>31</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="pixmap">
+        <pixmap>../IMG/accountType/icon-adm.png</pixmap>
+       </property>
+       <property name="scaledContents">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

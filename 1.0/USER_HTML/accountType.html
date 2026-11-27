@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Define a codificação e a adaptação para diferentes telas -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Define o título da página -->
+    <title>Farmax Center</title>
+
+    <!-- Conecta o arquivo CSS e o arquivo JavaScript -->
+    <link rel="stylesheet" href="CSS/accountType.css">
+    <script src="JS/functions.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Cabeçalho da página -->
+    <header class="header">
+        <h1 class="header-title">
+            Farmax Center
+        </h1>
+    </header>
+
+    <!-- Área principal da página -->
+    <main class="main">
+
+        <!-- Card de boas-vindas -->
+        <section class="welcome-card">
+
+            <!-- Área dos textos e da imagem -->
+            <div class="welcome-content">
+
+                <!-- Título de boas-vindas -->
+                <h2 class="welcome-title">
+                    Welcome Back!
+                </h2>
+
+                <!-- Subtítulo de boas-vindas -->
+                <h3 class="welcome-subtitle">
+                    Your medicine, Everywhere
+                </h3>
+
+                <!-- Imagem da logo da farmácia -->
+                <img class="medicine-image" src="IMG/farmaxLogo.png" alt="Farmax Drugstore">
+
+            </div>
+
+            <!-- Área dos botões de acesso -->
+            <nav class="navigation-buttons" aria-label="Account access">
+
+                <!-- Botão para acessar como cliente -->
+                <button class="navigation-button client-button" type="button" onclick="changeScreen('clientLogin.html')">
+                    <img class="button-icon" src="IMG/accountType/icon-client.png" alt="" aria-hidden="true">
+                    <span class="button-text">Enter as Client</span>
+                    <span class="button-arrow" aria-hidden="true">→</span>
+                </button>
+
+                <!-- Botão para acessar como administrador -->
+                <button class="navigation-button admin-button" type="button" onclick="changeScreen('PHP/execute_adm.php')">
+                    <img class="button-icon" src="IMG/accountType/icon-adm.png" alt="" aria-hidden="true">
+                    <span class="button-text">Enter as Administrator</span>
+                    <span class="button-arrow" aria-hidden="true">→</span>
+                </button>
+
+            </nav>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

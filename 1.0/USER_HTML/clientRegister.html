@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Define a codificação de caracteres -->
+    <meta charset="UTF-8">
+
+    <!-- Adapta a página a diferentes tamanhos de tela -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Define o título exibido na aba do navegador -->
+    <title>Farmax Center - Create Account</title>
+
+    <!-- Conecta o arquivo CSS -->
+    <link rel="stylesheet" href="CSS/clientRegister.css">
+
+    <!-- Conecta o arquivo JavaScript -->
+    <script src="JS/functions.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Título do cadastro e Logo da farmácia -->
+    <header class="register-header">
+        <div class="register-header-content">
+    
+        <!-- Logo da farmácia -->
+        <img
+            class="register-logo"
+            src="IMG/farmaxLogo.png"
+            alt="Farmax Drugstore"
+        >
+    
+        <!-- Título do cadastro -->
+        <h1 class="register-title">Create Your Account</h1>
+    
+        </div>
+    </header>
+    
+    <!-- MENSAGEM DE NOTIFICAÇÃO -->
+    <div id="toast-popup" class="toast">
+        <span id="toast-message"></span>
+    </div>
+    
+    <!-- Área principal da tela de cadastro -->
+    <main class="register-main">
+
+        <!-- Card de cadastro -->
+        <section class="register-card">
+
+            <!-- subtítulo do cadastro
+            <div class="register-header">
+                <p class="register-subtitle">
+                    Join Farmax and enjoy a healthier, easier life.
+                </p>
+            </div> -->
+
+            <!-- Formulário de cadastro -->
+            <form class="register-form" id="client-register-form" action="PHP/clientRegister.php" method="post">
+
+                <!-- Campo de nome completo -->
+                <div class="form-group">
+                    <label for="full-name">Full Name</label>
+                    <input type="text" id="full-name" name="fullName" placeholder="Enter your full name" autocomplete="name">
+                </div>
+
+                <!-- Campo de e-mail -->
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="text" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+                </div>
+
+                <!-- Campo de senha -->
+                <div class="form-group">
+                    <label for="address">Password</label>
+                        <div class="password-wrapper">
+                            <input id="clientPass" name="txt_passwordReg" type="password" placeholder="Enter your password">
+                    
+                            <button class="toggle-password" type="button" id="togglePassword" aria-label="Show password">
+                                <img class="password-icon" id="eyeIcon" src="IMG/eye.png" alt="eye">
+                            </button>
+                        </div>
+                </div>
+
+                <!-- Campo de confirmar senha -->
+                <div class="form-group">
+                    <label for="address-extra">Confirm your Password</label> 
+                    <input type="password" id="password-confirm" name="txt_confirmPass" placeholder="Confirm your Password">
+                </div>
+
+                <!-- Campo do número de identificação americano (SSN) -->
+                <div class="form-group info-group">
+                    <label for="ssn">US Social Security Number (SSN)</label>
+                    <input type="text" id="ssn" name="ssn" placeholder="XXX-XX-XXXX" autocomplete="off">
+                </div>
+
+                <!-- Campo de endereço completo-->
+                <div class="form-group info-group">
+                    <label for="phone">Full Address</label>
+                    <input type="tel" id="phone" name="txt_address" placeholder="123 Main St, City, State, ZIP" autocomplete="street-address">
+                </div>
+
+                <!-- Opção para aceitar os termos e a política de privacidade -->
+                <div class="terms-group">
+                    <input type="checkbox" id="terms" name="terms">
+
+                    <label for="terms">
+                        I agree to the
+                        <a href="#" class="terms-link">Terms of Service</a>
+                        and
+                        <a href="#" class="terms-link">Privacy Policy</a>.
+                    </label>
+                </div>
+
+                <!--            
+                <a href="#" id="open-terms">Terms of Service</a>
+
+                Janela dos termos
+                <div id="terms-modal" class="modal">
+                    <div class="modal-content">
+
+                        <span id="close-terms" class="close">&times;</span>
+
+                        <h2>Terms of Service</h2>
+
+                        <p>
+                            Read our terms of service carefully before using
+                            our website.
+                        </p>
+
+                        <p>
+                            By using Farmax Center, you agree to our terms
+                            and conditions.
+                        </p>
+
+                    </div>
+                </div> 
+                -->
+                
+                <!-- Botão para criar a conta -->
+                <button class="register-button" type="submit">
+                    Create Account
+                    <span aria-hidden="true">→</span>
+                </button>
+
+                <!-- Link para quem já possui uma conta acessar a tela de login -->
+                <p class="login-link">
+                    Already have an account?
+                    <a href="clientLogin.html">Sign in</a>
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
